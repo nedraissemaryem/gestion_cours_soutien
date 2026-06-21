@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gestion Cours de Soutien — Espace Professeurs</title>
+  <link href="./assets/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="./assets/css/bootstrap-icons.min.css" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet" />
+  <script src="./assets/js/jquery-4.0.0.min.js"></script>
+
+  <script src="./scripts/conntectedUser.js"></script>
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+
+<body>
+
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container">
+      <a class="navbar-brand" href="#">
+         📚  Gestion Cours de Soutien  
+        <small>Espace Professeurs</small>
+      </a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="nav">
+        <ul class="navbar-nav mx-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="./pages/dashbord.html">Tableau de bord</a></li>
+          <li class="nav-item"><a class="nav-link" href="./pages/seances.html">Séances</a></li>
+          <li class="nav-item"><a class="nav-link" href="./pages/paiements.html">Paiements</a></li>
+          <li class="nav-item"><a class="nav-link" href="./pages/professeurs.html">Professeurs</a></li>
+        </ul>
+        <div class="d-flex gap-2 mt-3 mt-lg-0">
+          <button class="btn-dark-nav" id="connexionBtn" onclick="getIdentifiant()" data-bs-toggle="modal"
+            data-bs-target="#authModal">
+            <i class="bi bi-box-arrow-in-right me-1"></i>Connexion
+          </button>
+          <div class="collapse navbar-collapse" id="navbarNavDarkDropdown">
+            <ul class="navbar-nav">
+              <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle" href="#" id="navbarDarkDropdownMenuLink" role="button"
+                  data-bs-toggle="dropdown" aria-expanded="false" style="color:#aaa !important; font-size:0.85rem;">
+                </a>
+                <ul class="dropdown-menu dropdown-menu-dark" aria-labelledby="navbarDarkDropdownMenuLink"
+                  style="background-color:#1c1c1c; border:1px solid #2a2a2a; border-radius:6px;">
+                  <li><a class="dropdown-item" href="#" style="color:#aaa; font-size:0.85rem;">Mon profil</a></li>
+                  <li><a class="dropdown-item" href="#" onclick="deconnexion()"
+                      style="color:#aaa; font-size:0.85rem;">Se déconnecter</a></li>
+                </ul>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <p class="text-uppercase" style="font-size:.72rem;letter-spacing:.12em;color:#999;font-weight:600;"
+            class="fade-up">
+            Plateforme interne · Centre de soutien scolaire
+          </p>
+          <h1 class="fade-up d1">Gestion simplifiée<br />des cours de soutien</h1>
+          <div class="hero-divider fade-up d2"></div>
+          <p class="fade-up d2">
+            Déclarez vos séances de soutien, suivez le nombre d'élèves et la durée de chaque cours, et laissez la
+            plateforme calculer automatiquement votre rémunération selon la taille du groupe.
+          </p>
+          <div class="d-flex gap-3 flex-wrap mt-4 fade-up d3">
+            <button class="btn-dark-main" data-bs-toggle="modal" data-bs-target="#authModal">
+              <i class="bi bi-person-plus me-1"></i>Créer un compte
+            </button>
+            <button class="btn-outline-dark-main" data-bs-toggle="modal" data-bs-target="#authModal"
+              onclick="switchTab('login')">
+              <i class="bi bi-box-arrow-in-right me-1"></i>Se connecter
+            </button>
+          </div>
+        </div>
+        <div class="col-lg-6 fade-up d2">
+          <div class="row g-3">
+            <div class="col-6">
+              <div class="p-4 border rounded-3 text-center" style="background:#f9f9f9;">
+                <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--dark);">
+                  100 DH</div>
+                <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem;">Tarif horaire de base</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-4 border rounded-3 text-center" style="background:#f9f9f9;">
+                <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--dark);">
+                  +5 élèves</div>
+                <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem;">Seuil du bonus de groupe</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-4 border rounded-3 text-center" style="background:#f9f9f9;">
+                <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--dark);">
+                  +20 DH</div>
+                <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem;">Par élève supplémentaire / heure</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="p-4 border rounded-3 text-center" style="background:#f9f9f9;">
+                <div style="font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:700;color:var(--dark);">
+                  Hebdo</div>
+                <div style="font-size:.8rem;color:var(--muted);margin-top:.2rem;">Validation des heures par l'Admin</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features">
+    <div class="container">
+      <h2 class="mb-1" style="font-size:1.9rem;">Fonctionnalités clés</h2>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:2.5rem;">Tout ce dont le centre a besoin pour la
+        gestion interne.</p>
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-3">
+          <div class="feat-card">
+            <div class="feat-icon"><i class="bi bi-journal-bookmark"></i></div>
+            <h6>Suivi des séances</h6>
+            <p>Chaque professeur déclare ses séances : matière, date, nombre d'élèves et durée.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="feat-card">
+            <div class="feat-icon"><i class="bi bi-calculator"></i></div>
+            <h6>Calcul automatique</h6>
+            <p>Le montant à payer est calculé automatiquement selon le tarif horaire et la taille du groupe.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="feat-card">
+            <div class="feat-icon"><i class="bi bi-people"></i></div>
+            <h6>Bonus de groupe</h6>
+            <p>Au-delà de 5 élèves, chaque élève supplémentaire ajoute 20 DH/heure au tarif du professeur.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-3">
+          <div class="feat-card">
+            <div class="feat-icon"><i class="bi bi-patch-check"></i></div>
+            <h6>Validation hebdomadaire</h6>
+            <p>L'administrateur valide les feuilles d'heures en fin de semaine avant paiement.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="rules-section">
+    <div class="container">
+      <h2 class="mb-1" style="font-size:1.9rem;">Règles de rémunération</h2>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:2.5rem;">Logique appliquée automatiquement à chaque
+        séance déclarée.</p>
+      <div class="row g-3">
+        <div class="col-md-6 col-lg-4">
+          <div class="rule-card">
+            <div class="rule-badge">Tarif de base</div>
+            <h6>100 DH par heure</h6>
+            <p>Chaque professeur est payé 100 DH pour une heure de cours, quelle que soit la matière.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="rule-card">
+            <div class="rule-badge">Bonus de groupe</div>
+            <h6>+20 DH / élève au-delà de 5</h6>
+            <p>Si le groupe dépasse 5 élèves, le tarif horaire augmente de 20 DH pour chaque élève
+              supplémentaire.</p>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="rule-card">
+            <div class="rule-badge">Validation</div>
+            <h6>Feuille d'heures hebdomadaire</h6>
+            <p>Chaque séance déclarée est « En attente » jusqu'à ce que l'Admin la valide en fin de semaine.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+      <span style="color:#555;font-family:'Cormorant Garamond',serif;font-size:1rem;">Gestion Cours de Soutien</span>
+      <span>© 2025 · Plateforme interne · Tous droits réservés</span>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="authModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered" style="max-width:420px;">
+      <div class="modal-content border-0 shadow">
+        <div class="modal-header px-4 pt-4 pb-0 border-0">
+          <h5 class="modal-title">Accès à l'espace professeurs</h5>
+          <button type="button" class="btn-close" onclick="resetForms()" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body px-4 pb-4">
+          <ul class="nav nav-tabs" id="authTabs">
+            <li class="nav-item">
+              <button class="nav-link active" id="tab-login" onclick="switchTab('login')">Connexion</button>
+            </li>
+            <li class="nav-item">
+              <button class="nav-link" id="tab-register" onclick="switchTab('register')">Inscription</button>
+            </li>
+          </ul>
+
+          <div id="pane-login">
+            <form id="loginForm">
+              <div class="mb-3">
+                <label class="form-label">Adresse email</label>
+                <input type="email" id="l-email" class="form-control formItem" placeholder="prof@centre.fr" />
+                <span id="invalid-login-email-feedbak" class="text-danger feedbak"></span>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Mot de passe</label>
+                <input type="password" id="l-password" class="form-control formItem" placeholder="••••••••" />
+                <span id="invalid-login-password-feedbak" class="text-danger feedbak"></span>
+              </div>
+              <div class="d-flex justify-content-between align-items-center mb-4">
+                <div class="form-check mb-0">
+                  <input class="form-check-input" type="checkbox" id="remember" />
+                  <label class="form-check-label" for="remember" style="font-size:.82rem;">Se souvenir de moi</label>
+                </div>
+                <a href="#" style="font-size:.82rem;color:var(--muted);text-decoration:none;">Mot de passe oublié ?</a>
+              </div>
+              <button class="btn-dark-main w-100" id="loginBtn">Se connecter</button>
+            </form>
+          </div>
+
+          <div id="pane-register" style="display:none;">
+            <form id="registerForm" action="#">
+              <div class="mb-3">
+                <label class="form-label">Nom complet</label>
+                <input type="text" id="r-nom" name="r-nom" class="form-control formItem" placeholder="Ex: Karim Rahmouni" />
+                <span id="invalid-nom-feedbak" class="text-danger feedbak"></span>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Adresse email</label>
+                <input type="email" id="r-email" name="r-email" class="form-control formItem"
+                  placeholder="prof@centre.fr" />
+                <span id="invalid-email-feedbak" class="text-danger feedbak"></span>
+              </div>
+              <div class="row g-3 mb-3">
+                <div class="col-6">
+                  <label class="form-label">Mot de passe</label>
+                  <input type="password" class="form-control formItem" id="r-password" placeholder="••••••••" />
+                  <span id="invalid-password-feedbak" class="text-danger feedbak"></span>
+                </div>
+
+                <div class="col-6">
+                  <label class="form-label">Confirmation mot de passe</label>
+                  <input type="password" class="form-control formItem" id="r-password-confirm" placeholder="••••••••" />
+                  <span id="invalid-password-confirm-feedbak" class="text-danger feedbak"></span>
+                </div>
+              </div>
+              <button class="btn-dark-main w-100" id="registerBtn">Créer mon compte</button>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./assets/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function switchTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('pane-login').style.display = isLogin ? 'block' : 'none';
+      document.getElementById('pane-register').style.display = isLogin ? 'none' : 'block';
+      document.getElementById('tab-login').classList.toggle('active', isLogin);
+      document.getElementById('tab-register').classList.toggle('active', !isLogin);
+    }
+  </script>
+  <script src="./scripts/index.js"></script>
+</body>
+
+</html>

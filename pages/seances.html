@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestion Cours de Soutien — Séances</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/bootstrap-icons.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <script src="../assets/js/jquery-4.0.0.min.js"></script>
+    <script src="../scripts/conntectedUser.js"></script>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+               📚 Gestion Cours de Soutien
+                <small>Espace Professeurs</small>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav mx-auto gap-1">
+                    <li class="nav-item"><a class="nav-link" href="./dashbord.html">Tableau de bord</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="./seances.html">Séances</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./paiements.html">Paiements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./professeurs.html">Professeurs</a></li>
+                </ul>
+                <div class="d-flex gap-2 mt-3 mt-lg-0">
+                    <div id="navbarNavDarkDropdown">
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDarkDropdownMenuLink"
+                                    role="button" data-bs-toggle="dropdown" aria-expanded="false"
+                                    style="color:#aaa !important; font-size:0.85rem;"></a>
+                                <ul class="dropdown-menu dropdown-menu-dark"
+                                    aria-labelledby="navbarDarkDropdownMenuLink"
+                                    style="background-color:#1c1c1c; border:1px solid #2a2a2a; border-radius:6px;">
+                                    <li><a class="dropdown-item" href="#" style="color:#aaa; font-size:0.85rem;">Mon
+                                            profil</a></li>
+                                    <li><a class="dropdown-item" href="#" onclick="deconnexion()"
+                                            style="color:#aaa; font-size:0.85rem;">Se déconnecter</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container mt-4">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 style="font-family:'Cormorant Garamond',serif;">Séances</h2>
+            <button class="btn-dark-main" data-bs-toggle="modal" data-bs-target="#modalSeance"
+                onclick="ouvrirModalAjout()">
+                <i class="bi bi-plus-lg me-1"></i>Nouvelle séance
+            </button>
+        </div>
+
+        
+        <div class="row g-2 mb-4">
+
+            <div class="col-md-3">
+                <select class="form-select" id="filtreStatut">
+                    <option value="">Tous les statuts</option>
+                    <option value="En attente">En attente</option>
+                    <option value="Validée">Validée</option>
+                </select>
+            </div>
+
+            <div class="col-md-3" id="conteneurFiltreProf" style="display:none;">
+                <select class="form-select" id="filtreProf">
+                    <option value="">Tous les professeurs</option>
+                </select>
+            </div>
+
+            <div class="col-md-4">
+                <input type="text" class="form-control" id="filtreRecherche"
+                    placeholder="Rechercher une matière..." />
+            </div>
+
+            <div class="col-md-2">
+                <button class="btn btn-outline-secondary w-100" onclick="resetFiltres()">
+                    <i class="bi bi-x-circle me-1"></i>Réinitialiser
+                </button>
+            </div>
+
+        </div>
+
+
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead style="background:#f5f5f5;">
+                    <tr>
+                        <th>Date</th>
+                        <th>Matière</th>
+                        <th>Professeur</th>
+                        <th>Élèves</th>
+                        <th>Durée</th>
+                        <th>Tarif/h</th>
+                        <th>Montant</th>
+                        <th>Statut</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="tableSeances">
+                    <tr>
+                        <td colspan="9" class="text-center text-muted py-4">Chargement des séances...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+
+    <div class="modal fade" id="modalSeance" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+
+                <div class="modal-header px-4 pt-4 pb-0 border-0">
+                    <h5 class="modal-title" id="modalSeanceTitre">Nouvelle séance</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <div class="modal-body px-4 pb-4">
+                    <form id="formSeance">
+
+                        <input type="hidden" id="seance-id" />
+
+                        <div class="mb-3" id="champ-professeur" style="display:none;">
+                            <label class="form-label">Professeur</label>
+                            <select class="form-select" id="seance-prof">
+                                <option value="">-- Choisir un professeur --</option>
+                            </select>
+                            <span class="text-danger" id="err-prof"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Matière</label>
+                            <input type="text" class="form-control" id="seance-matiere"
+                                placeholder="Ex: Mathématiques" />
+                            <span class="text-danger" id="err-matiere"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Date</label>
+                            <input type="date" class="form-control" id="seance-date" />
+                            <span class="text-danger" id="err-date"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Nombre d'élèves</label>
+                            <input type="number" class="form-control" id="seance-nbEleves" min="1"
+                                placeholder="Ex: 6" />
+                            <span class="text-danger" id="err-nbEleves"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Durée (heures)</label>
+                            <input type="number" class="form-control" id="seance-dureeHeures" min="0" step="0.5"
+                                placeholder="Ex: 2" />
+                            <span class="text-danger" id="err-dureeHeures"></span>
+                        </div>
+
+                        <button type="button" class="btn-dark-main w-100" onclick="sauvegarderSeance()">
+                            Enregistrer
+                        </button>
+
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="modalSupprimer" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered" style="max-width:380px;">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-body px-4 py-4 text-center">
+                    <i class="bi bi-exclamation-triangle" style="font-size:2rem;color:#c0392b;"></i>
+                    <h5 class="mt-3">Supprimer cette séance ?</h5>
+                    <p class="text-muted" style="font-size:.85rem;">Cette action est irréversible.</p>
+                    <div class="d-flex gap-2 justify-content-center mt-3">
+                        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Annuler</button>
+                        <button class="btn btn-danger" onclick="confirmerSuppression()">Supprimer</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../scripts/seances.js"></script>
+
+</body>
+
+</html>

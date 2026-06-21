@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gestion Cours de Soutien — Tableau de bord</title>
+    <link href="../assets/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="../assets/css/bootstrap-icons.min.css" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap"
+        rel="stylesheet" />
+    <script src="../assets/js/jquery-4.0.0.min.js"></script>
+    <script src="../scripts/conntectedUser.js"></script>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="../index.html">
+               📚 Gestion Cours de Soutien
+                <small>Espace Professeurs</small>
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav mx-auto gap-1">
+                    <li class="nav-item"><a class="nav-link active" href="./dashbord.html">Tableau de bord</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./seances.html">Séances</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./paiements.html">Paiements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./professeurs.html">Professeurs</a></li>
+                </ul>
+                <div class="d-flex gap-2 mt-3 mt-lg-0">
+                    <div id="navbarNavDarkDropdown">
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDarkDropdownMenuLink"
+                                    role="button" data-bs-toggle="dropdown" aria-expanded="false"
+                                    style="color:#aaa !important; font-size:0.85rem;"></a>
+                                <ul class="dropdown-menu dropdown-menu-dark"
+                                    aria-labelledby="navbarDarkDropdownMenuLink"
+                                    style="background-color:#1c1c1c; border:1px solid #2a2a2a; border-radius:6px;">
+                                    <li><a class="dropdown-item" href="#" style="color:#aaa; font-size:0.85rem;">Mon
+                                            profil</a></li>
+                                    <li><a class="dropdown-item" href="#" onclick="deconnexion()"
+                                            style="color:#aaa; font-size:0.85rem;">Se déconnecter</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container mt-4">
+
+        <div class="mb-4">
+            <h2 style="font-family:'Cormorant Garamond',serif;">Tableau de bord</h2>
+            <p class="text-muted" style="font-size:.9rem;">
+                Bienvenue, <strong id="nomUtilisateur">...</strong>
+            </p>
+        </div>
+
+        <div class="row g-3 mb-5">
+
+            <div class="col-md-6 col-lg-3">
+                <div class="p-4 border rounded-3" style="background:#f9f9f9;">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1" style="font-size:.8rem;">Total séances</p>
+                            <h3 id="stat-total" style="font-family:'Cormorant Garamond',serif;">—</h3>
+                        </div>
+                        <i class="bi bi-journal-bookmark" style="font-size:1.5rem;color:#999;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="p-4 border rounded-3" style="background:#f9f9f9;">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1" style="font-size:.8rem;">En attente</p>
+                            <h3 id="stat-attente" style="font-family:'Cormorant Garamond',serif;">—</h3>
+                        </div>
+                        <i class="bi bi-hourglass-split" style="font-size:1.5rem;color:#f0a500;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="p-4 border rounded-3" style="background:#f9f9f9;">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1" style="font-size:.8rem;">Validées</p>
+                            <h3 id="stat-validees" style="font-family:'Cormorant Garamond',serif;">—</h3>
+                        </div>
+                        <i class="bi bi-patch-check" style="font-size:1.5rem;color:#27ae60;"></i>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="p-4 border rounded-3" style="background:#f9f9f9;">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div>
+                            <p class="text-muted mb-1" style="font-size:.8rem;">Montant validé</p>
+                            <h3 id="stat-montant" style="font-family:'Cormorant Garamond',serif;">—</h3>
+                        </div>
+                        <i class="bi bi-cash-coin" style="font-size:1.5rem;color:#2c2c2c;"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="row g-4">
+
+            <div class="col-lg-7">
+                <h5 class="mb-3" style="font-family:'Cormorant Garamond',serif;">Dernières séances</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead style="background:#f5f5f5;">
+                            <tr>
+                                <th>Matière</th>
+                                <th>Professeur</th>
+                                <th>Date</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableDernieresSeances">
+                            <tr>
+                                <td colspan="4" class="text-center text-muted py-3">Chargement...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <a href="./seances.html" style="font-size:.85rem;">Voir toutes les séances →</a>
+            </div>
+
+            <div class="col-lg-5">
+                <h5 class="mb-3" style="font-family:'Cormorant Garamond',serif;">Professeurs — heures &amp; montants</h5>
+                <div id="listeProfesseurs">
+                    <p class="text-muted" style="font-size:.85rem;">Chargement...</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <script src="../assets/js/bootstrap.bundle.min.js"></script>
+    <script src="../scripts/dashbord.js"></script>
+
+</body>
+
+</html>

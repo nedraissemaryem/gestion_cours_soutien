@@ -1,0 +1,125 @@
+{
+  "users": [
+    {
+      "id": "p001",
+      "name": "NEDRAISSE MARYEM",
+      "email": "nedraissemaryem@gmail.com",
+      "password": "6d219f040ea5a17849892262a3f8c789c53527b87f7c6f0e7f7d93efb85fe7ba",
+      "is_admin": true
+    },
+    {
+      "id": "p002",
+      "name": "Assya atmani",
+      "email": "assyaatmani@gmail.com",
+      "password": "6d219f040ea5a17849892262a3f8c789c53527b87f7c6f0e7f7d93efb85fe7ba",
+      "is_admin": false
+    },
+    {
+      "id": "p003",
+      "name": "Salwa mouaddab",
+      "email": "salwamoudd@gmail.com",
+      "password": "6d219f040ea5a17849892262a3f8c789c53527b87f7c6f0e7f7d93efb85fe7ba",
+      "is_admin": false
+    },
+    {
+      "id": "p004",
+      "name": "Amin tahiri",
+      "email": "tahiriamin@gmail.com",
+      "password": "6d219f040ea5a17849892262a3f8c789c53527b87f7c6f0e7f7d93efb85fe7ba",
+      "is_admin": false
+    }
+  ],
+  "seances": [
+    {
+      "id": "s001",
+      "profId": "p002",
+      "matiere": "Mathématiques",
+      "date": "2026-06-02",
+      "nbEleves": 4,
+      "dureeHeures": 2,
+      "statut": "Validée"
+    },
+    {
+      "id": "s003",
+      "profId": "p003",
+      "matiere": "SVT",
+      "date": "2026-06-03",
+      "nbEleves": 6,
+      "dureeHeures": 3,
+      "statut": "Validée"
+    },
+    {
+      "id": "s004",
+      "profId": "p003",
+      "matiere": "Français",
+      "date": "2026-06-09",
+      "nbEleves": 8,
+      "dureeHeures": 2,
+      "statut": "En attente"
+    },
+    {
+      "id": "s005",
+      "profId": "p001",
+      "matiere": "Anglais",
+      "date": "2026-06-13",
+      "nbEleves": 3,
+      "dureeHeures": 2.5,
+      "statut": "Validée"
+    },
+    {
+      "id": "s006",
+      "profId": "p004",
+      "matiere": "Mathématiques",
+      "date": "2026-06-15",
+      "nbEleves": 5,
+      "dureeHeures": 2,
+      "statut": "En attente"
+    },
+    {
+      "id": "s007",
+      "profId": "p001",
+      "matiere": "SVT",
+      "date": "2026-06-15",
+      "nbEleves": 6,
+      "dureeHeures": 1,
+      "statut": "Validée"
+    },
+    {
+      "profId": "p003",
+      "matiere": "SVT",
+      "date": "2026-06-17",
+      "nbEleves": 8,
+      "dureeHeures": 2,
+      "statut": "Validée",
+      "id": "VCH5YsVMpuI"
+    },
+    {
+      "profId": "p002",
+      "matiere": "Physique",
+      "date": "2026-06-25",
+      "nbEleves": 12,
+      "dureeHeures": 3,
+      "statut": "Validée",
+      "id": "sJ8MN2oU8-Q"
+    },
+    {
+      "profId": "p004",
+      "matiere": "Physique",
+      "date": "2026-07-10",
+      "nbEleves": 6,
+      "dureeHeures": 2,
+      "statut": "Validée",
+      "id": "HPUFlFGPzSI"
+    },
+    {
+      "profId": "p003",
+      "matiere": "Français",
+      "date": "2026-07-11",
+      "nbEleves": 5,
+      "dureeHeures": 2,
+      "statut": "En attente",
+      "id": "nOZvq7yAGeQ"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
